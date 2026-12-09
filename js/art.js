@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     { title: 'Spirit Background (Concept)', meta: 'Art · Concept',
       // URL-encoded path (space + parentheses)
-      img: 'assets/img/Spirit%20Backround%20(Concept).png'
+      img: 'assets/img/spirit.png'
     },
     // { title: 'Concept Sheet — Arrakis', meta: 'Art · Concept', img: 'assets/img/art1.jpg', link: 'https://github.com/user/repo' },
     // { title: 'Character Turnaround',    meta: 'Art · 2D',      img: 'assets/img/art2.jpg', link: 'https://artstation.com/...' },

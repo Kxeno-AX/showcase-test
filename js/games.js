@@ -2,6 +2,9 @@
    GAMES.JS — Game dev list (placeholders)
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('gamesList').innerHTML =
-    placeholderItems(6, 'Game Project').map(listRow).join('');
+  const items = [
+    // { title: 'Jam Build — Sandstorm', meta: 'Game · Prototype', link: 'https://github.com/user/game' },
+    ...placeholderItems(6, 'Game Project')
+  ];
+  document.getElementById('gamesList').innerHTML = items.map(listRow).join('');
 });

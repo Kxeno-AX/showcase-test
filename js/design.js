@@ -2,6 +2,9 @@
    DESIGN.JS — Design gallery (placeholders)
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('designGallery').innerHTML =
-    placeholderItems(8, 'Design Piece').map(galleryTile).join('');
+  const items = [
+    // { title: 'Brand System — NEXUS', meta: 'Design · Branding', img: 'assets/img/design1.jpg', link: 'https://behance.net/...' },
+    ...placeholderItems(8, 'Design Piece')
+  ];
+  document.getElementById('designGallery').innerHTML = items.map(galleryTile).join('');
 });

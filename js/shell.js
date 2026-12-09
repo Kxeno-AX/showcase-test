@@ -101,11 +101,17 @@ function comingSoon(feature) {
    --------------------------------------------------------- */
 const PLACEHOLDER_IMG = 'assets/img/placeholder.svg';
 
-/* Gallery tile (image + caption) for art / video / design / photo */
-function galleryTile({ title, meta }) {
+/* Gallery tile (image + caption) for art / video / design / photo.
+   Accepts optional `img` (thumbnail) and `link` (destination URL).
+   Falls back to placeholder image and a coming-soon toast. */
+function galleryTile({ title, meta, img, link }) {
+  const src = img || PLACEHOLDER_IMG;
+  const action = link
+    ? `window.open('${link}', '_blank', 'noopener')`
+    : `comingSoon('${title}')`;
   return `
-    <button class="tile" onclick="comingSoon('${title}')">
-      <img class="thumb" src="${PLACEHOLDER_IMG}" alt="Placeholder thumbnail" />
+    <button class="tile" onclick="${action}">
+      <img class="thumb" src="${src}" alt="${title}" />
       <div class="tile-body">
         <span class="tile-title">${title}</span>
         <span class="tile-meta">${meta}</span>
@@ -114,15 +120,19 @@ function galleryTile({ title, meta }) {
   `;
 }
 
-/* List row for audio / games */
-function listRow({ title, meta }) {
+/* List row for audio / games.
+   Accepts optional `link` (destination URL). */
+function listRow({ title, meta, link }) {
+  const action = link
+    ? `window.open('${link}', '_blank', 'noopener')`
+    : `comingSoon('${title}')`;
   return `
-    <button class="list-row" onclick="comingSoon('${title}')">
+    <button class="list-row" onclick="${action}">
       <div>
         <h3>${title}</h3>
         <p>${meta}</p>
       </div>
-      <span class="badge">Placeholder</span>
+      <span class="badge">${link ? 'Open' : 'Placeholder'}</span>
     </button>
   `;
 }
